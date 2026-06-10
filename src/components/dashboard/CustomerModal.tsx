@@ -1,4 +1,4 @@
-import { Mail, MapPin, Calendar, ShoppingBag, TrendingUp } from 'lucide-react'
+import { Mail, MapPin, Calendar } from 'lucide-react'
 import { customers } from '../../data/customers'
 import { useUIStore } from '../../store/useUIStore'
 import Modal from '../ui/Modal'
@@ -13,9 +13,9 @@ export default function CustomerModal() {
   if (!customer) return null
 
   const stats = [
-    { label: 'MRR',          value: formatMRR(customer.mrr) },
-    { label: 'Total Spent',  value: formatCurrency(customer.totalSpent) },
-    { label: 'Orders',       value: customer.ordersCount.toString() },
+    { label: 'MRR',         value: formatMRR(customer.mrr) },
+    { label: 'Total Spent', value: formatCurrency(customer.totalSpent) },
+    { label: 'Orders',      value: customer.ordersCount.toString() },
   ]
 
   return (

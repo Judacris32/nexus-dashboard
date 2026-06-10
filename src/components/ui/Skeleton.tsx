@@ -3,6 +3,7 @@ import { cn } from '../../utils/cn'
 interface Props {
   className?: string
   rounded?: 'sm' | 'md' | 'lg' | 'full'
+  style?: React.CSSProperties
 }
 
 const roundedMap = {
@@ -12,17 +13,14 @@ const roundedMap = {
   full: 'rounded-full',
 }
 
-export function Skeleton({ className, rounded = 'md' }: Props) {
+export function Skeleton({ className, rounded = 'md', style }: Props) {
   return (
-    <div className={cn(
-      'animate-pulse bg-gray-200 dark:bg-gray-800',
-      roundedMap[rounded],
-      className
-    )} />
+    <div
+      style={style}
+      className={cn('animate-pulse bg-gray-200 dark:bg-gray-800', roundedMap[rounded], className)}
+    />
   )
 }
-
-// ── Pre-built skeleton layouts ────────────────────────────────────────
 
 export function MetricCardSkeleton() {
   return (
@@ -40,7 +38,6 @@ export function MetricCardSkeleton() {
 export function TableRowSkeleton({ cols = 4 }: { cols?: number }) {
   return (
     <tr className="border-b border-gray-100 dark:border-gray-800">
-      {/* First col — avatar + text */}
       <td className="px-4 py-3">
         <div className="flex items-center gap-3">
           <Skeleton className="w-8 h-8 flex-shrink-0" rounded="full" />
@@ -50,7 +47,6 @@ export function TableRowSkeleton({ cols = 4 }: { cols?: number }) {
           </div>
         </div>
       </td>
-      {/* Remaining cols */}
       {Array.from({ length: cols - 1 }).map((_, i) => (
         <td key={i} className="px-4 py-3">
           <Skeleton className="h-3 w-16" />
@@ -75,7 +71,7 @@ export function ChartSkeleton({ height = 220 }: { height?: number }) {
           <Skeleton
             key={i}
             className="flex-1"
-            style={{ height: `${h}%` } as React.CSSProperties}
+            style={{ height: `${h}%` }}
             rounded="sm"
           />
         ))}
@@ -103,18 +99,13 @@ export function ActivitySkeleton() {
 export function DashboardSkeleton() {
   return (
     <div className="space-y-4">
-      {/* Header */}
       <div className="space-y-1.5 mb-6">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="h-4 w-64" />
       </div>
-
-      {/* Metric cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {Array.from({ length: 4 }).map((_, i) => <MetricCardSkeleton key={i} />)}
       </div>
-
-      {/* Charts row */}
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4">
         <div className="xl:col-span-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
           <ChartSkeleton height={220} />
@@ -123,8 +114,6 @@ export function DashboardSkeleton() {
           <ChartSkeleton height={180} />
         </div>
       </div>
-
-      {/* Bottom row */}
       <div className="grid grid-cols-1 xl:grid-cols-5 gap-4">
         <div className="xl:col-span-3 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
